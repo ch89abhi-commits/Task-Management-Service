@@ -1,0 +1,99 @@
+//  tasks.register('buildMonorepo'){
+//     dependsOn ':app:build',':list:build',':utilities:build',':api-shared-core:build'
+// }
+
+// tasks.register('buildApiVersion'){
+//     dependsOn gradle.includedBuild('api-version-v1').task(':app:build')
+
+// }
+// tasks.register('buildAll'){
+
+//     dependsOn 'buildMonorepo','buildApiVersion'
+// }
+
+
+
+// ==============================================================================
+// MONOREPO AUTOMATION TASKS (Main Local Modules)
+// ==============================================================================
+
+// Wipes out compiled files from all main local modules
+tasks.register('cleanMonorepo') {
+    group = 'verification'
+    description = 'Cleans build directories across all core local monorepo modules.'
+    dependsOn ':app:clean', ':list:clean', ':utilities:clean'
+}
+
+// Builds and tests all main local modules together
+tasks.register('buildMonorepo') {
+    group = 'build'
+    description = 'Compiles and packages all core local monorepo modules.'
+    dependsOn ':app:build', ':list:build', ':utilities:build'
+}
+
+// ==============================================================================
+// COMPOSITE BUILD AUTOMATION TASKS (api-version-v1 Isolated Ecosystem)
+// ==============================================================================
+
+// Reaches inside the isolated api-version-v1 build boundary to trigger clean tasks
+tasks.register('cleanApiVersion') {
+    group = 'verification'
+    description = 'Triggers clean execution cycles inside the isolated api-version-v1 composite project.'
+    
+    // Grabs the clean tasks for the executable app and all inner library layers
+    dependsOn gradle.includedBuild('api-version-v1').task(':app:clean')
+    dependsOn gradle.includedBuild('api-version-v1').task(':Controller:controller:clean')
+    dependsOn gradle.includedBuild('api-version-v1').task(':Service:service:clean')
+    dependsOn gradle.includedBuild('api-version-v1').task(':Shared_Contract:contract:clean')
+}
+
+// Reaches inside the api-version-v1 composite build to trigger compilation
+tasks.register('buildApiVersion') {
+    group = 'build'
+    description = 'Compiles the main application and underlying layers inside the api-version-v1 project.'
+    
+    // Building the main app task automatically triggers compilation for its sub-layer libraries
+    dependsOn gradle.includedBuild('api-version-v1').task(':app:build')
+}
+
+
+
+
+
+tasks.register('cleanSharedCore') {
+    group = 'verification'
+    description = 'Triggers clean execution cycles inside the isolated api-version-v1 composite project.'
+    
+    // Grabs the clean tasks for the executable app and all inner library layers
+    dependsOn gradle.includedBuild('api-shared-core').task(':app:clean')
+     dependsOn gradle.includedBuild('api-shared-core').task(':Repository:repository:clean')
+     
+}
+
+// Reaches inside the api-version-v1 composite build to trigger compilation
+tasks.register('buildSharedCore') {
+    group = 'build'
+    description = 'Compiles the main application and underlying layers inside the api-version-v1 project.'
+    
+    // Building the main app task automatically triggers compilation for its sub-layer libraries
+    dependsOn gradle.includedBuild('api-shared-core').task(':app:build')
+}
+
+
+// ==============================================================================
+// MASTER COMMAND RUNNERS (The Ultimate Master Switches)
+// ==============================================================================
+
+// Wipes out every single build folder across your entire project architecture safely
+tasks.register('cleanAll') {
+    group = 'verification'
+    description = 'The ultimate reset switch: cleans both the monorepo and the composite API builds completely.'
+    dependsOn 'cleanMonorepo','cleanSharedCore', 'cleanApiVersion'
+}
+
+// Compiles, validates, and builds absolutely everything across your architecture
+tasks.register('buildAll') {
+    group = 'build'
+    description = 'The ultimate build switch: compiles and verifies the entire enterprise suite architecture.'
+    dependsOn 'buildMonorepo' ,'buildSharedCore','buildApiVersion'
+}

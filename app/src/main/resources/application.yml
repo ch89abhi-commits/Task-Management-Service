@@ -1,0 +1,17 @@
+# logging:
+#   level:
+#     org.springframework.boot.context.config: TRACE
+    # org.springframework.beans.factory.support: TRACE
+    # org.springframework.beans.factory: TRACE
+logging:
+  level:
+    root: INFO
+    # org.springframework.beans.factory: DEBUG
+    # org.springframework.boot.autoconfigure: DEBUG
+    org.apache.shardingsphere: DEBUG
+    org.apache.shardingsphere.infra: TRACE
+    org.apache.shardingsphere.driver: TRACE
+    org.apache.shardingsphere.sharding: TRACE
+    org.yaml.snakeyaml: DEBUG
+server:
+  port: 8081

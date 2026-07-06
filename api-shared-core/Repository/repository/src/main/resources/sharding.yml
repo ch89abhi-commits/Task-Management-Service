@@ -1,0 +1,40 @@
+mode:
+  type: Standalone
+  repository:
+    type: JDBC
+
+databaseName: logic_db
+
+dataSources:
+  sharduser0:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    jdbcUrl: jdbc:mysql://localhost:3306/sharduser0?allowPublicKeyRetrieval=true&useSSL=false
+    username: dev_abhi
+    password: "abhi@26"
+
+rules:
+  - !SHARDING
+    tables:
+      users:
+        actualDataNodes: sharduser0.users
+        databaseStrategy:
+          standard:
+            shardingColumn: id
+            shardingAlgorithmName: user_strategy
+        keyGenerateStrategy:
+          column: id
+          keyGeneratorName: userKeyGeneration
+
+    shardingAlgorithms:
+      user_strategy:
+        type: INLINE
+        props:
+          algorithm-expression: sharduser${id % 1}
+
+    keyGenerators:
+      userKeyGeneration:
+        type: SNOWFLAKE
+
+props:
+  sql-show: true

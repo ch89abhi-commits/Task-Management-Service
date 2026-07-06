@@ -1,0 +1,18 @@
+spring: 
+  datasource:
+    # jdbcUrl: jdbc:shardingsphere:classpath:sharding.yml
+    # driver-class-name: org.apache.shardingsphere.driver.ShardingSphereDriver
+
+  flyway:
+    enabled: false
+    # url: jdbc:mysql://localhost:3306/sharduser0
+    # user: dev_abhi
+    # password: abhi@26
+    # locations: classpath:db/migrations
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate 
+      # dialect: org.hibernate.dialect.MySQLDialect  
+  
+  

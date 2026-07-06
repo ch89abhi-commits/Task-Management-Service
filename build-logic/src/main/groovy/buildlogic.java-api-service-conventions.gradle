@@ -1,0 +1,24 @@
+
+plugins{
+    
+    id 'java-library'
+     id 'buildlogic.java-common-conventions'
+}
+
+def libs = project.extensions.getByType(VersionCatalogsExtension).named("libs")
+
+
+dependencies{
+
+    // just to get hte bom of the spring boot not put these dependecies to the classpath
+  implementation (platform("org.springframework.boot:spring-boot-dependencies:${libs.findVersion("springboot").get().requiredVersion}"))
+// "org.springframework.boot:spring-boot-dependencies:4.0.7"
+    implementation ("org.springframework:spring-context")
+// implementation 'org.springframework:spring-context:7.0.8'
+}
+
+
+
+
+ 
+ 

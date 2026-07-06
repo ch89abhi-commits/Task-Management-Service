@@ -1,0 +1,33 @@
+plugins {
+    // Apply the common convention plugin for shared build configuration between library and application projects.
+    
+    // Apply the application plugin to add support for building a CLI application in Java.
+    id 'java-library'
+    
+}
+
+def libs=project.extensions.getByType(VersionCatalogsExtension).named("libs")
+
+
+repositories {
+    // Use Maven Central for resolving dependencies.
+    mavenCentral()
+
+
+}
+
+
+dependencies{
+
+    // implementation libs.springboot.starter
+     
+}
+
+
+
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}

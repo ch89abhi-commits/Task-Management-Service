@@ -1,0 +1,27 @@
+plugins{
+  
+    id 'java-library'
+
+     id 'buildlogic.java-common-conventions'
+}
+
+def libs=project.extensions.getByType(VersionCatalogsExtension).named("libs")
+
+ 
+dependencies{
+
+
+    // adddede the bom for the dependencies;
+    implementation (platform("org.springframework.boot:spring-boot-dependencies:${libs.findVersion("springboot").get().requiredVersion}"))
+
+    // implementation ("org.springboot.framework.boot:spring-core")
+    implementation ("org.springframework:spring-web")
+
+    
+     
+
+// org.springframework:spring-web:7.0.6
+}
+
+
+ 

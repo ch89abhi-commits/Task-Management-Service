@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <compositeConfiguration>
+          <compositeBuild compositeDefinitionSource="SCRIPT">
+            <builds>
+              <build path="$PROJECT_DIR$/api-shared-core" name="shared-core">
+                <projects>
+                  <project path="$PROJECT_DIR$/api-shared-core" />
+                  <project path="$PROJECT_DIR$/api-shared-core/Repository" />
+                  <project path="$PROJECT_DIR$/api-shared-core/Repository/repository" />
+                  <project path="$PROJECT_DIR$/api-shared-core/app" />
+                </projects>
+              </build>
+              <build path="$PROJECT_DIR$/api-version-v1" name="Api_Version">
+                <projects>
+                  <project path="$PROJECT_DIR$/api-version-v1" />
+                  <project path="$PROJECT_DIR$/api-version-v1/Controller" />
+                  <project path="$PROJECT_DIR$/api-version-v1/Controller/controller" />
+                  <project path="$PROJECT_DIR$/api-version-v1/Service" />
+                  <project path="$PROJECT_DIR$/api-version-v1/Service/service" />
+                  <project path="$PROJECT_DIR$/api-version-v1/Shared_Contract" />
+                  <project path="$PROJECT_DIR$/api-version-v1/Shared_Contract/contract" />
+                  <project path="$PROJECT_DIR$/api-version-v1/app" />
+                </projects>
+              </build>
+              <build path="$PROJECT_DIR$/build-logic" name="build-logic">
+                <projects>
+                  <project path="$PROJECT_DIR$/build-logic" />
+                </projects>
+              </build>
+            </builds>
+          </compositeBuild>
+        </compositeConfiguration>
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/api-shared-core" />
+            <option value="$PROJECT_DIR$/api-shared-core/Repository" />
+            <option value="$PROJECT_DIR$/api-shared-core/Repository/repository" />
+            <option value="$PROJECT_DIR$/api-shared-core/app" />
+            <option value="$PROJECT_DIR$/api-version-v1" />
+            <option value="$PROJECT_DIR$/api-version-v1/Controller" />
+            <option value="$PROJECT_DIR$/api-version-v1/Controller/controller" />
+            <option value="$PROJECT_DIR$/api-version-v1/Service" />
+            <option value="$PROJECT_DIR$/api-version-v1/Service/service" />
+            <option value="$PROJECT_DIR$/api-version-v1/Shared_Contract" />
+            <option value="$PROJECT_DIR$/api-version-v1/Shared_Contract/contract" />
+            <option value="$PROJECT_DIR$/api-version-v1/app" />
+            <option value="$PROJECT_DIR$/app" />
+            <option value="$PROJECT_DIR$/build-logic" />
+            <option value="$PROJECT_DIR$/list" />
+            <option value="$PROJECT_DIR$/utilities" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>

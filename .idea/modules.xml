@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/api-version-v1/Controller/controller/Api_Version.Controller.controller.main.iml" filepath="$PROJECT_DIR$/.idea/modules/api-version-v1/Controller/controller/Api_Version.Controller.controller.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/api-version-v1/Service/service/Api_Version.Service.service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/api-version-v1/Service/service/Api_Version.Service.service.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/api-version-v1/Shared_Contract/contract/Api_Version.Shared_Contract.contract.main.iml" filepath="$PROJECT_DIR$/.idea/modules/api-version-v1/Shared_Contract/contract/Api_Version.Shared_Contract.contract.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/Task_Application.app.main.iml" filepath="$PROJECT_DIR$/.idea/modules/app/Task_Application.app.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/list/Task_Application.list.main.iml" filepath="$PROJECT_DIR$/.idea/modules/list/Task_Application.list.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/utilities/Task_Application.utilities.main.iml" filepath="$PROJECT_DIR$/.idea/modules/utilities/Task_Application.utilities.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/api-shared-core/Repository/repository/shared-core.Repository.repository.main.iml" filepath="$PROJECT_DIR$/.idea/modules/api-shared-core/Repository/repository/shared-core.Repository.repository.main.iml" />
+    </modules>
+  </component>
+</project>
