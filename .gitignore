@@ -7,4 +7,12 @@ build
 # Ignore Kotlin plugin data
 .kotlin
 
- 
+# Ignore the code editor caches
+.vscode/
+.idea/
+
+# Build and cache directories
+.gradle/
+build/
+
+
