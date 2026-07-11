@@ -25,6 +25,54 @@ rules:
         keyGenerateStrategy:
           column: id
           keyGeneratorName: userKeyGeneration
+      task_data:
+        actualDataNodes: sharduser0.task_data
+        databaseStrategy: 
+          standard:
+            shardingColumn: id
+            shardingAlgorithmName: user_strategy
+        keyGenerateStrategy:
+          column: id
+          keyGeneratorName: userKeyGeneration
+      tasks:
+        actualDataNodes: sharduser0.tasks
+        databaseStrategy:
+          standard:
+            shardingColumn: id
+            shardingAlgorithmName: user_strategy
+        keyGenerateStrategy:
+          column: id
+          keyGeneratorName: userKeyGeneration
+
+      projects:
+        actualDataNodes: sharduser0.projects
+        databaseStrategy:
+          standard:
+            shardingColumn: id
+            shardingAlgorithmName: user_strategy
+        keyGenerateStrategy:
+          column: id
+          keyGeneratorName: userKeyGeneration
+
+      task_comments:
+        actualDataNodes: sharduser0.task_comments
+        databaseStrategy:
+          standard:
+            shardingColumn: id
+            shardingAlgorithmName: user_strategy
+        keyGenerateStrategy:
+          column: id
+          keyGeneratorName: userKeyGeneration
+        
+      task_authority:
+        actualDataNodes: sharduser0.task_authority
+        databaseStrategy:
+          standard:
+            shardingColumn: id
+            shardingAlgorithmName: user_strategy
+        keyGenerateStrategy:
+          column: id
+          keyGeneratorName: userKeyGeneration
 
     shardingAlgorithms:
       user_strategy:

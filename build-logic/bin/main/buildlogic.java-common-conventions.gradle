@@ -46,4 +46,8 @@ tasks.named('test') {
     useJUnitPlatform()
 }
 
+
+
+// here define the BOM of all the includede dependencies;s
+
  

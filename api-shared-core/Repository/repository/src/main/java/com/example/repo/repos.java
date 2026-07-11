@@ -4,7 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
  
 import org.springframework.stereotype.Repository;
 
-import com.example.database.user;
+import com.example.Entities.user;
 
 @Repository
 public interface repos extends JpaRepository<user,Long>{//entity class and the primary key that is the class

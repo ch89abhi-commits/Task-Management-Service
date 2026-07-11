@@ -5,8 +5,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 import com.example.DTO.RequestUser;
- 
-import com.example.database.user;
+import com.example.Entities.user;
 import com.example.repo.repos;
 import com.example.repo.usertest;
 
