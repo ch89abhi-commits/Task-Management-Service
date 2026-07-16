@@ -70,11 +70,24 @@ CREATE TABLE IF NOT EXISTS task_comments(
 CREATE TABLE IF NOT EXISTS task_authority(
     id BIGINT NOT NULL,
     task_id BIGINT NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
     user_id BIGINT NOT NULL,
     user_role VARCHAR(255) NOT NULL,
+    deleted_at DATETIME,
     PRIMARY KEY(id),
     CONSTRAINT fk_task_id FOREIGN KEY(task_id) REFERENCES tasks(id)
 
+);
+
+
+CREATE TABLE IF NOT EXISTS task_mapped_authority(
+    task_id BIGINT NOT  NULL,
+    authority_id BIGINT NOT NULL,
+    PRIMARY KEY (task_id,authority_id),
+
+    CONSTRAINT fk_mapped_task_id FOREIGN KEY (task_id) REFERENCES tasks(id) on delete CASCADE,
+    CONSTRAINT fk_mapped_authority_id FOREIGN KEY (authority_id) REFERENCES task_authority(id) on delete CASCADE
 );
 
 

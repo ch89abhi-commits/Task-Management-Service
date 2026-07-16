@@ -30,6 +30,14 @@ public class FlywayDatasourcesConfigs {
             "abhi@26"
         ));
 
+        dataSources.put("sharduser1",createDataSource(
+            "jdbc:mysql://localhost:3306/sharduser1",
+            "dev_abhi",
+            "abhi@26"
+        ));
+
+
+        
 
 
         return dataSources;

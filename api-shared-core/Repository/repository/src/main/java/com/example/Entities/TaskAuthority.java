@@ -1,15 +1,19 @@
 package com.example.Entities;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import com.example.EntityEnums.UserTaskRoles;
  
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToMany;
+
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -26,9 +30,9 @@ import lombok.experimental.SuperBuilder;
 public class TaskAuthority extends BaseEntity  {
  
 
-    @OneToMany
-    @JoinColumn(name="task_id",referencedColumnName = "id")
-    private Long taskId;
+    @ManyToMany(mappedBy = "taskAuthorities") // neeed to have the many to many realtionship 
+    @Builder.Default
+    private Set<Tasks> tasks=new HashSet<>();
 
     @Column(name = "user_id",columnDefinition = "BIGINT")
     private Long userId;

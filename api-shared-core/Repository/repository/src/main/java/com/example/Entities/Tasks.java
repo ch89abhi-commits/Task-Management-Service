@@ -1,6 +1,10 @@
 package com.example.Entities;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import com.example.EntityEnums.TaskAssignedStatus;
 
@@ -15,11 +19,14 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
  
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
- 
+import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -33,15 +40,15 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @NoArgsConstructor
 @SuperBuilder
-@Table(name = "task")
+@Table(name = "tasks")
 public class Tasks extends BaseEntity {
    
-    @OneToMany 
-    @JoinColumn(name = "project_id",referencedColumnName = "id") // need to have thre cascade type properties;;
-    private Long projectId;
+    @ManyToOne(fetch = FetchType.LAZY) 
+    @JoinColumn(name = "project_id",referencedColumnName = "id",nullable = false) // need to have thre cascade type properties;;
+    private Projects projectId; // need to add the bi direction values in the project table
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "task_status")
+    @Column(name = "task_status",nullable = false)
     private TaskAssignedStatus status;
 
 
@@ -57,12 +64,24 @@ public class Tasks extends BaseEntity {
 
     // adding the add authority;;'liked to its id;;
 
-    @OneToOne(cascade = CascadeType.REMOVE,fetch = FetchType.LAZY)
+    @OneToOne(cascade = CascadeType.REMOVE,fetch = FetchType.LAZY,orphanRemoval = true)
     @JoinColumn(name = "task_info_id",referencedColumnName = "id")
     private TaskInformation taskAssignedData;
 
 
+    @OneToMany(mappedBy = "taskId",fetch = FetchType.LAZY,cascade ={ CascadeType.REFRESH,CascadeType.PERSIST})
+    @Builder.Default
+    private List<TaskComment> taskThread=new ArrayList<>();
 
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+        name = "task_mapped_authority",
+        joinColumns = @JoinColumn(name = "task_id"),
+        inverseJoinColumns = @JoinColumn(name="authority_id")
+
+    )
+    @Builder.Default
+    private Set<TaskAuthority> taskAuthorities=new HashSet<>();
 
     
 }

@@ -1,10 +1,12 @@
 package com.example.Entities;
 
  
- 
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -20,7 +22,7 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-@Table(name = "task_comment")
+@Table(name = "task_comments")
 public class TaskComment  extends BaseEntity{
 
 
@@ -28,8 +30,9 @@ public class TaskComment  extends BaseEntity{
     @ToString.Include
     private String textComment;
     
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "task_id",referencedColumnName = "id")
-    private Long taskId;
+    private Tasks taskId;
 
 
 
