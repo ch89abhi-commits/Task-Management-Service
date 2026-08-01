@@ -13,7 +13,7 @@ logging:
     # org.apache.shardingsphere.driver: TRACE
     # org.apache.shardingsphere.sharding: TRACE
     # org.yaml.snakeyaml: DEBUG
-    org.flywaydb: TRACE
+    # org.flywaydb: TRACE
    
 server:
   port: 8081

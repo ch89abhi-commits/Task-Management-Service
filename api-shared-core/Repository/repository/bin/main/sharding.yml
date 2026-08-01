@@ -13,11 +13,36 @@ dataSources:
     username: dev_abhi
     password: "abhi@26"
 
+  sharduser1:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    jdbcUrl: jdbc:mysql://localhost:3306/sharduser1?allowPublicKeyRetrieval=true&useSSL=false
+    username: dev_abhi
+    password: "abhi@26"
+
 rules:
   - !SHARDING
     tables:
       users:
-        actualDataNodes: sharduser0.users
+        actualDataNodes: sharduser${0..1}.users
+        databaseStrategy:
+          standard:
+            shardingColumn: id
+            shardingAlgorithmName: user_strategy
+        keyGenerateStrategy:
+          column: id
+          keyGeneratorName: userKeyGeneration
+      task_data:
+        actualDataNodes: sharduser${0..1}.task_data
+        databaseStrategy: 
+          standard:
+            shardingColumn: id
+            shardingAlgorithmName: user_strategy
+        keyGenerateStrategy:
+          column: id
+          keyGeneratorName: userKeyGeneration
+      tasks:
+        actualDataNodes:  sharduser${0..1}.tasks
         databaseStrategy:
           standard:
             shardingColumn: id
@@ -26,11 +51,48 @@ rules:
           column: id
           keyGeneratorName: userKeyGeneration
 
+      projects:
+        actualDataNodes:  sharduser${0..1}.projects
+        databaseStrategy:
+          standard:
+            shardingColumn: id
+            shardingAlgorithmName: user_strategy
+        keyGenerateStrategy:
+          column: id
+          keyGeneratorName: userKeyGeneration
+
+      task_comments:
+        actualDataNodes:  sharduser${0..1}.task_comments
+        databaseStrategy:
+          standard:
+            shardingColumn: id
+            shardingAlgorithmName: user_strategy
+        keyGenerateStrategy:
+          column: id
+          keyGeneratorName: userKeyGeneration
+        
+      task_authority:
+        actualDataNodes:  sharduser${0..1}.task_authority
+        databaseStrategy:
+          standard:
+            shardingColumn: id
+            shardingAlgorithmName: user_strategy
+        keyGenerateStrategy:
+          column: id
+          keyGeneratorName: userKeyGeneration
+
+      task_mapped_authority:
+        actualDataNodes:  sharduser${0..1}.task_mapped_authority
+        databaseStrategy: 
+          standard:
+            shardingColumn: task_id
+            shardingAlgorithmName:  user_strategy
+        
     shardingAlgorithms:
       user_strategy:
         type: INLINE
         props:
-          algorithm-expression: sharduser${id % 1}
+          algorithm-expression: sharduser${id % 2}
 
     keyGenerators:
       userKeyGeneration:

@@ -51,15 +51,15 @@ rules:
           column: id
           keyGeneratorName: userKeyGeneration
 
-      projects:
-        actualDataNodes:  sharduser${0..1}.projects
-        databaseStrategy:
-          standard:
-            shardingColumn: id
-            shardingAlgorithmName: user_strategy
-        keyGenerateStrategy:
-          column: id
-          keyGeneratorName: userKeyGeneration
+      # projects:
+      #   actualDataNodes:  sharduser${0..1}.projects
+      #   databaseStrategy:
+      #     standard:
+      #       shardingColumn: id
+      #       shardingAlgorithmName: user_strategy
+      #   keyGenerateStrategy:
+      #     column: id
+      #     keyGeneratorName: userKeyGeneration
 
       task_comments:
         actualDataNodes:  sharduser${0..1}.task_comments

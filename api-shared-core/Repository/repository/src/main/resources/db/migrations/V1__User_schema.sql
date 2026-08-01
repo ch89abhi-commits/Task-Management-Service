@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS users(
 );
 
  
-
+/* 
 CREATE TABLE IF NOT EXISTS  projects(
     id BIGINT  NOT NULL ,
     created_at DATETIME NOT NULL,
@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS  projects(
 
     PRIMARY KEY (id),
     CONSTRAINT fk_project_data FOREIGN KEY (project_data) REFERENCES task_data(id) 
-);
+); */
  
  CREATE TABLE IF NOT EXISTS tasks(
     id BIGINT  NOT NULL ,
@@ -40,13 +40,14 @@ CREATE TABLE IF NOT EXISTS  projects(
     task_status VARCHAR(255) NOT NULL,
     task_description TEXT NOT NULL,
     task_deadline DATETIME NOT NULL,
-    project_id BIGINT NOT NULL,
+    task_priority VARCHAR(70) NOT NULL ,
+    parent_task_id BIGINT ,
     task_info_id BIGINT NOT NULL,
     deleted_at DATETIME ,
     
     PRIMARY KEY (id),
     CONSTRAINT fk_task_information_id FOREIGN KEY (task_info_id) REFERENCES task_data(id),
-    CONSTRAINT fk_project_id FOREIGN KEY (project_id) REFERENCES projects(id)
+    CONSTRAINT fk_parent_task_id FOREIGN KEY (parent_task_id) REFERENCES tasks(id)
     
 
  );

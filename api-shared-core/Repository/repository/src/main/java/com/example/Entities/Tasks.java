@@ -7,12 +7,11 @@ import java.util.List;
 import java.util.Set;
 
 import com.example.EntityEnums.TaskAssignedStatus;
+import com.example.EntityEnums.TaskPriority;
 
- 
- 
- 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -43,9 +42,14 @@ import lombok.experimental.SuperBuilder;
 @Table(name = "tasks")
 public class Tasks extends BaseEntity {
    
+
+    @Column(name = "task_title",columnDefinition = "TEXT")
+    @EqualsAndHashCode.Include
+    private String title; 
+
     @ManyToOne(fetch = FetchType.LAZY) 
-    @JoinColumn(name = "project_id",referencedColumnName = "id",nullable = false) // need to have thre cascade type properties;;
-    private Projects projectId; // need to add the bi direction values in the project table
+    @JoinColumn(name = "parent_task_id",referencedColumnName = "id",nullable = true) // need to have thre cascade type properties;;
+    private Tasks parentTask; // need to add the bi direction values in the project table
 
     @Enumerated(EnumType.STRING)
     @Column(name = "task_status",nullable = false)
@@ -59,6 +63,14 @@ public class Tasks extends BaseEntity {
     // @Column(name = "task_assigned_created_at")
     // private LocalDateTime createdAt;
     
+    
+    @Enumerated(EnumType.STRING)
+    @Column(name ="task_priority")
+    @EqualsAndHashCode.Include
+    private TaskPriority priority;
+ 
+
+
     @Column(name = "task_deadline",columnDefinition = "DATETIME")
     private LocalDateTime deadline;
 
@@ -81,6 +93,11 @@ public class Tasks extends BaseEntity {
 
     )
     @Builder.Default
+    // @ElementCollection
+    // @JoinTable(
+    //     name = "task_authority_mapped_task",
+    //     joinColumns = @JoinColumn(name ="task_mapped_id")
+    // )
     private Set<TaskAuthority> taskAuthorities=new HashSet<>();
 
     

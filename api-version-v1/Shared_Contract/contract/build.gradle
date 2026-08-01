@@ -12,6 +12,15 @@ plugins {
  
 dependencies {
     // to add teh dependenciesse of the shared core;
+    implementation ("Task.Service.Repository:repository:1.0.0")
+    
+    annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0' // mapstruct and the lombok bindings;
+
+	implementation 'org.mapstruct:mapstruct:1.6.3' // implementation of the map struct library
+    
+    // Annotation processor for generating mapper implementations
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
+
 }
 
  
